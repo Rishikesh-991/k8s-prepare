@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: apache-manager
+  namespace: apache
+rules:
+  - apiGroups: [""]               # Core group for pods and services
+    resources: ["pods", "services"]
+    verbs: ["get", "list", "update", "patch"]
+  - apiGroups: ["apps"]           # Apps group for deployments
+    resources: ["deployments"]
+    verbs: ["get", "list", "update", "patch"]
+
